@@ -71,11 +71,12 @@ def scoreSave(total_time, correct_count, round):
     with open(write_file_path, "a", encoding="utf-8") as file:
         file.write(f"게임 시간 : {total_time:.2f} 초, 맞춘 갯수 : {correct_count} 개, 틀린 갯수 : {round - correct_count} 개\n")
 
-words = wordLoad(read_file_path)
-print(words)
+if __name__ == "__main__":
+    words = wordLoad(read_file_path)
+    print(words)
 
-(total_time, correct_count, round) = gameRun(words)
+    (total_time, correct_count, round) = gameRun(words)
 
-scorePrint(total_time, correct_count)
+    scorePrint(total_time, correct_count)
 
-scoreSave(total_time, correct_count, round)
+    scoreSave(total_time, correct_count, round)
