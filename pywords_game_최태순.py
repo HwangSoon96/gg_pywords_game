@@ -25,7 +25,7 @@ def wordLoad(path):
         return words
 
 # 워드 게임 실행하는 기능 모듈화 gameRun()
-def gameRun():
+def gameRun(words):
 
     while True:
         enter = input("준비? 엔터를 입력하세요.")
@@ -61,7 +61,7 @@ def gameRun():
 # 게임 결과 출력 scorePrint()
 def scorePrint(total_time, correct_count):
     print()
-    if correct_count >= 3 and wrong_count <= 2:
+    if correct_count >= 3:
         print("합격했습니다.")
         print(f"게임 걸린시간 : {total_time:.2f} 초, 맞춘 개수 : {correct_count} 개")
     else:
@@ -72,7 +72,7 @@ def scorePrint(total_time, correct_count):
 words = wordLoad(file_path)
 print(words)
 
-(total_time, correct_count) = gameRun()
+(total_time, correct_count) = gameRun(words)
 
 scorePrint(total_time, correct_count)
 
